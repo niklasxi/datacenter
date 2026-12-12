@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101924">
+<title>Datacenter Manager · Campus</title>
+<meta name="description" content="Baue dein eigenes Rechenzentrum, vermiete Server und verbinde freie Racks zu Lastpfaden. Eine isometrische Wirtschaftssimulation im Browser.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header id="hud"></header>
+<main id="stage">
+  <div id="canvas-wrap" hidden><canvas id="canvas" width="2304" height="1408"></canvas></div>
+  <canvas id="world" aria-label="Isometrische Ansicht. Ziehen zum Verschieben, Mausrad zum Zoomen."></canvas>
+  <div id="vignette"></div>
+  <div id="location" class="glass"></div>
+  <section id="build" class="glass"></section>
+  <section id="business">
+    <div id="objective" class="glass"></div>
+    <div id="market" class="glass"></div>
+    <div id="compute" class="glass"></div>
+  </section>
+  <div id="tip" hidden></div>
+  <div id="action"></div>
+  <div id="notice"></div>
+  <div id="notif-area" role="status" onclick="showMessageLog()"></div>
+  <nav id="controls" aria-label="Kartensteuerung"></nav>
+  <div id="status"></div>
+  <div id="zoom" class="glass"></div>
+  <div id="meter" hidden></div>
+</main>
+<footer id="dock"></footer>
+<div id="modal-bg">
+  <section id="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+    <div class="modal-head"><h2 id="modal-title"></h2><button class="ic" id="modal-x" aria-label="Schließen" onclick="closeModal()"></button></div>
+    <div id="modal-body"></div>
+    <button id="modal-close" onclick="closeModal()">OK</button>
+  </section>
+</div>
+<noscript>Bitte aktiviere JavaScript, um Datacenter Manager zu spielen.</noscript>
+
+<!-- Debug-Kontextmenü -->
+<div id="dbg-menu" style="display:none">
+  <div style="padding:5px 12px 4px;color:#58a6ff;font-weight:bold;border-bottom:1px solid rgba(88,166,255,.25);font-size:11px;">
+    ⚡ <span id="dbg-pos">Z:9 S:30</span>
+  </div>
+  <div id="dbg-bld-section" style="display: none;">
+    <div class="dbg-item" onclick="dbgAction('info')">🔍 Info anzeigen</div>
+    <div class="dbg-item" onclick="dbgAction('demo_single')">🔨 Abriss (Objekt)</div>
+    <div class="dbg-item" onclick="dbgAction('demo')">🔳 Abriss Raster (ziehen)</div>
+    <div id="dbg-actions"></div>
+    <div class="dbg-dev-only">
+      <div style="padding:2px 12px;color:#444;font-size:10px;border-top:1px solid rgba(88,166,255,.15);margin-top:2px;">— Simulation —</div>
+      <div class="dbg-item" onclick="dbgAction('fire')">🔥 Feuer</div>
+      <div class="dbg-item" onclick="dbgAction('bigfire')">🔥🔥 Großfeuer</div>
+      <div class="dbg-item" onclick="dbgAction('megafire')">🔥🔥🔥 MEGA FEUER</div>
+      <div class="dbg-item" onclick="dbgAction('broken')">⚠ Ausfall</div>
+      <div class="dbg-item" onclick="dbgAction('repair')">✅ Sofort reparieren</div>
+    </div>
+  </div>
+  <div class="dbg-dev-only">
+    <div style="padding:3px 12px;color:#444;font-size:10px;margin-top:2px;border-top:1px solid rgba(88,166,255,.15);">— Global —</div>
+    <div class="dbg-item" onclick="dbgAction('blocker')">🧭 Blocker-Hinweis an/aus</div>
+    <div class="dbg-item" onclick="dbgAction('powerblip')">⚡ Stromausfall</div>
+    <div class="dbg-item" onclick="dbgAction('coolingfail')">❄ Klima-Ausfall</div>
+    <div class="dbg-item" onclick="dbgAction('supplytest')">🧪 Versorgungstest</div>
+    <div class="dbg-item" onclick="dbgAction('cyber')">💻 Cyberangriff</div>
+    <div style="padding:3px 12px;color:#444;font-size:10px;margin-top:2px;border-top:1px solid rgba(88,166,255,.15);">— Angebote —</div>
+    <div class="dbg-item" onclick="dbgAction('offer_rack')">📩 Anfrage: Rack</div>
+    <div class="dbg-item" onclick="dbgAction('offer_cage')">📩 Anfrage: Cage</div>
+    <div class="dbg-item" onclick="dbgAction('offer_ai')">📩 Anfrage: AI/HPC Cage</div>
+    <div class="dbg-item" onclick="dbgAction('offer_hyper')">📩 Anfrage: Hyperscaler Cage</div>
+    <div class="dbg-item" onclick="dbgAction('offer_xc')">📩 Anfrage: XC (gemischt)</div>
+    <div class="dbg-item" onclick="dbgAction('offer_split')">📩 Anfrage: 2 Brandabschnitte</div>
+    <div class="dbg-item" onclick="dbgAction('randomevent')">🎲 Zufalls-Event</div>
+    <div class="dbg-item" onclick="dbgAction('eventsim100')">🧪 100 Event-Checks simulieren</div>
+    <div class="dbg-item" onclick="dbgAction('money1m')">💰 +$1.000.000</div>
+    <div class="dbg-item" onclick="dbgAction('money10m')">💰 +$10.000.000</div>
+    <div class="dbg-item" onclick="dbgAction('nexttick')">⏩ Nächster Monat</div>
+  </div>
+</div>
+
+<script src="src/simulation.js"></script>
+<script src="src/campus.js"></script>
+<script src="src/art.js"></script>
+<script src="src/view.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/interface.js"></script>
+<script src="src/input.js"></script>
+</body></html>

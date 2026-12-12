@@ -1,0 +1,13 @@
+Datacenter Manager · Campus Edition
+
+Auf niklasxi.github.io/datacenter/ oder lokal über index.html starten.
+datacenter.html und datacenter.min.html können auch einzeln offline geöffnet werden.
+
+1. Im Alpenpark mit Nimbus Cloud einen ersten Vertrag abschließen.
+2. Unter Lastpfad das Wettermodell wählen. Drei freie Racks verbinden und starten.
+3. Am Monatsende einen Forschungspunkt ausgeben. Nach drei Lastpfaden wartet ein Mietangebot.
+4. Über Ziele den Standortfortschritt ansehen. Über das Spielmenü kannst du auch mit leerem Grundstück oder im Tutorial starten.
+
+Leertaste pausiert. Esc beendet den Baumodus. F6 wechselt zur Draufsicht. Strg+S und Strg+L speichern und laden. Das Menü Spielstände exportiert und importiert JSON.
+
+Das vollständige Handbuch findest du unter SPIELERHANDBUCH.html.

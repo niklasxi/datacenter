@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spielerhandbuch · Datacenter Manager</title>
+<link rel="icon" href="icon.svg">
+<style>
+@font-face{font-family:Manrope;src:url(fonts/manrope.woff2)}*{box-sizing:border-box}
+body{background:#0e1929;color:#c0cee1;font:550 16px/1.68 Manrope,system-ui,sans-serif;margin:0 auto;padding:32px 20px;max-width:880px}
+a{color:#5cebc2;text-underline-offset:4px}nav{display:flex;align-items:center;gap:14px;color:#61e5c1;font-weight:800}h1,h2,strong{color:#edf5ff}h1{font-size:clamp(34px,6vw,49px);letter-spacing:-.04em;margin:28px 0 0;line-height:1.16}h2{font-size:22px;border-top:1px solid #35485b;padding-top:22px;margin-top:30px}
+li{padding:4px 0}article{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}section{border:1px solid #324a63;border-radius:12px;padding:16px;background:#192a40}section b{display:block;color:#62e6c8}td{padding:8px 8px 8px 0;border-bottom:1px solid #263953}td:first-child{width:37%;font-weight:800;color:#fff}table{width:100%;border-collapse:collapse}
+</style></head>
+<body><nav><img src="icon.svg" width="31" height="35" alt="">DATACENTER MANAGER</nav>
+<h1>Dein erster Standort</h1>
+<p>Im Alpenpark hast du 21 Racks und einen Bestandskunden. Der erste Auftrag, ein Bau oder die Wiedergabetaste startet die Uhr. Wenn du ganz von vorn bauen möchtest, wähle im Spielmenü „Neues Spiel“ und dann „Leeres Grundstück“ oder das geführte Tutorial.</p>
+<article>
+<section><b>01 · Vermieten</b>Nimm Nimbus Cloud an. Die Einnahmen siehst du sofort in der Prognose. Das Geld erhältst du am Monatsende.</section>
+<section><b>02 · Lastpfad</b>Wähle das Wettermodell. Klicke drei freie, möglichst benachbarte Racks an. „Vorschlag“ sucht einen Weg. Starte die Berechnung.</section>
+<section><b>03 · Forschen</b>Investiere nach dem Abschluss den ersten Punkt. Glasfaser erleichtert größere Sprünge, Smart Grid reduziert die Stromkosten.</section>
+</article>
+<h2>Strom, Kühlung und Kundenzugang</h2>
+<ol>
+<li>Wähle Doppelboden und ziehe eine Fläche auf. Ein erneuter Anstrich eines bestehenden Felds ist gratis. Die Randfelder liegen innerhalb des Grundstücks.</li>
+<li>Setze einen Trafo und eine CRAC-Kühlanlage. Verbinde die Geräte über eine Stromtrasse. Du kannst Leitungen auch unter Geräten verlegen. Ein Trafo liefert 200 kW, eine kleine CRAC verbraucht 8 kW und liefert 15 T Kälteleistung.</li>
+<li>Versorge die Racks mit Stromtrassen und Klimaplatten. Die Anschlüsse können über benachbarte IT-Geräte weiterlaufen. „Grundriss“ erleichtert das Bauen bei hoher Dichte. Auf der Isometrie zählt der Boden unter dem Zeiger.</li>
+<li>Für Cross-Connect (XC) brauchst du einen versorgten Meet-Me-Room in Reichweite. Aktiviere den Port am Gerät oder markiere mehrere Racks mit „XC-Ports“ unter „Bau &amp; IT“.</li>
+<li>Prüfe bei einer neuen Anfrage Menge, Laufzeit und Last. Ein Private Cage kann je nach Kunde sehr unterschiedlich viel Leistung benötigen. Strenge Kunden reagieren empfindlicher auf Ausfälle. Der Klick auf den Kundennamen öffnet die Details.</li>
+</ol>
+<h2>Lastpfade planen</h2>
+<p>Eine zusammenhängende Rechenaufgabe nutzt freie, versorgte Racks. Zähle pro Verbindung höchstens drei Schritte entlang der Bodenachsen, mit Glasfaser fünf. Direkte Nachbarn bringen je 8 % extra. Klicke ein ausgewähltes Rack erneut an, um den Pfad ab dort zurückzunehmen.</p>
+<p>Kurze Aufträge belegen die Racks einen Monat und bringen einen Forschungspunkt. Für drei Monate und mehr Last bekommst du zwei Punkte. Betriebskosten fallen monatlich an. Der Auftrag zahlt seine Prämie erst nach Abschluss. Wenn die Versorgung am Monatsende ausfällt, wird ein Reservemonat verbraucht. Ist die Reserve erschöpft, beendet die nächste Unterbrechung den Auftrag. Jeder dritte erfolgreiche Lastpfad bringt zusätzlich ein Mietangebot.</p>
+<h2>Störungen beherrschen</h2>
+<p>Baue ein Network Operations Center (NOC). Die Leitstelle stellt drei Außendiensttechniker und einen Administrator. Wähle ein Gerät für Wartung oder Reparatur. Bei einem Feuer helfen Löschanlagen, bei größeren Bränden die Feuerwehr. Löschgas benötigt einen Brandabschnitt. Eine USV überbrückt die Anlaufzeit des Notstromaggregats. Behalte auch dessen Tank im Blick.</p>
+<p>Die Statusanzeige öffnet die aktuelle Störung. Ein Cyber-Upgrade der Leitstelle erlaubt dir, ein Team zum betroffenen Netzknoten zu schicken. Die Meldungen mit Koordinaten springen direkt zur betroffenen Stelle. Im Menü und in einem ausgeblendeten Tab ruht die Simulation.</p>
+<h2>Standorte meistern</h2>
+<article><section><b>Alpenpark</b>3 Lastpfade und $18.000 Monatsgewinn. Normale Strom- und Kühlkosten.</section><section><b>Nordhafen</b>4 Lastpfade und $28.000 Monatsgewinn. Kühlung kostet 40 % weniger, Strom 15 % mehr.</section><section><b>Sonnenfels</b>6 Lastpfade und $45.000 Monatsgewinn. Strom kostet 25 % weniger, Kühlung das Doppelte.</section></article>
+<p>Halte zusätzlich Notstrom und USV bereit. Versorge drei Monate in Folge alle Mietgeräte zuverlässig mit Strom, Kühlung, Notstromreserve, Löschschutz und NOC-Abdeckung. Nach dem Sieg kannst du weiterspielen. Im Standardmodus beenden drei aufeinanderfolgende Monatsabschlüsse mit negativem Kontostand die Runde. Die Bank kann dir kurzfristig helfen.</p>
+<h2>Steuerung</h2>
+<table><tr><td>Ziehen</td><td>Ohne Werkzeug verschieben, mit Werkzeug bauen. Umschalt + Ziehen verschiebt auch im Baumodus.</td></tr>
+<tr><td>Mausrad oder zwei Finger</td><td>Zoomen. Zwei Finger bewegen auch die Karte.</td></tr>
+<tr><td>Leertaste</td><td>Pause oder Fortsetzen. Normal dauert ein Monat 30 Sekunden, im Turbo 3 Sekunden.</td></tr>
+<tr><td>Esc · 2</td><td>Werkzeug ablegen · Abriss auswählen</td></tr>
+<tr><td>WASD · Pos1 · F6</td><td>Bewegen · Zentrieren · Ansicht wechseln</td></tr>
+<tr><td>P · C · N · F · U</td><td>Strom · Kühlung · NOC · Brandschutz · USV</td></tr>
+<tr><td>M · Strg+S · Strg+L</td><td>Meldungen · aktiven Speicherplatz schreiben · laden</td></tr></table>
+<h2>Spielstände mitnehmen</h2>
+<p>Dein Browser speichert lokal. Beim Öffnen versucht das Spiel zuerst den letzten automatischen Monatsstand zu laden, danach seinen Vorgänger und die manuellen Plätze. Für acht manuelle Plätze, Export und Import öffne „Spielstände“. Eine JSON-Datei oder ein Zustandsdump aus dem Originalspiel lässt sich importieren. Wechselst du Gerät, Browser oder Internetadresse, exportiere den Spielstand vorher.</p>
+<p><a href="Handbuch-Klassik.html">Ursprüngliches Nachschlagewerk</a> · Die ältere Ausgabe beschreibt die ursprüngliche Oberfläche und Regeln. Für die Campus Edition gilt die Übersicht auf dieser Seite.</p>
+</body></html>
